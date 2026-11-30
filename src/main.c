@@ -43,6 +43,11 @@ static void menu(void)
 {
     printf("\n=== Personal Library ===\n"
            " 1) Add book\n"
+           " 2) Show all books\n"
+           " 3) Remove book\n"
+           " 4) Search (title/author)\n"
+           " 5) Set reading status\n"
+           " 6) Rate / review a book\n"
            " 0) Quit\n");
 }
 
@@ -65,6 +70,49 @@ static void do_add(Library *lib, int *dirty)
     *dirty = 1;
 }
 
+static void do_remove(Library *lib, int *dirty)
+{
+    int id;
+    if (!read_int("ID to remove: ", 1, 1000000, &id)) return;
+    if (library_remove(lib, id)) { printf("Removed.\n"); *dirty = 1; }
+    else printf("No book with id %d.\n", id);
+}
+
+static void do_search(const Library *lib)
+{
+    char q[TITLE_MAX];
+    read_line("Search for: ", q, sizeof q);
+    if (q[0] == '\0') { printf("Empty search.\n"); return; }
+    int n = library_search(lib, q);
+    if (n == 0) printf("No matches.\n");
+    else printf("(%d match%s)\n", n, n == 1 ? "" : "es");
+}
+
+static void do_status(Library *lib, int *dirty)
+{
+    int id, s;
+    if (!read_int("Book ID: ", 1, 1000000, &id)) return;
+    if (!library_find_by_id(lib, id)) { printf("No book with id %d.\n", id); return; }
+    if (!read_int("Status (0=Unread, 1=Reading, 2=Finished): ", 0, 2, &s)) return;
+    library_set_status(lib, id, (ReadStatus)s);
+    printf("Status updated.\n");
+    *dirty = 1;
+}
+
+static void do_rate(Library *lib, int *dirty)
+{
+    int id, rating;
+    char review[REVIEW_MAX];
+
+    if (!read_int("Book ID: ", 1, 1000000, &id)) return;
+    if (!library_find_by_id(lib, id)) { printf("No book with id %d.\n", id); return; }
+    if (!read_int("Rating (1-5): ", 1, 5, &rating)) return;
+    read_line("Review (optional): ", review, sizeof review);
+    library_set_rating(lib, id, rating, review);
+    printf("Saved your rating.\n");
+    *dirty = 1;
+}
+
 int main(void)
 {
     Library lib;
@@ -76,13 +124,18 @@ int main(void)
     for (;;) {
         menu();
         if (feof(stdin)) break;
-        if (!read_int("> ", 0, 1, &choice)) {
+        if (!read_int("> ", 0, 6, &choice)) {
             if (feof(stdin)) break;
             continue;
         }
 
         switch (choice) {
         case 1: do_add(&lib, &dirty);    break;
+        case 2: library_display(&lib);   break;
+        case 3: do_remove(&lib, &dirty); break;
+        case 4: do_search(&lib);         break;
+        case 5: do_status(&lib, &dirty); break;
+        case 6: do_rate(&lib, &dirty);   break;
         case 0:
             goto quit;
         }
