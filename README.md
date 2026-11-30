@@ -136,6 +136,3 @@ Edit a book that's already added
 Filter by status or rating
 Track the date a book was finished
 
-## Demo
-
-Video walkthrough:
