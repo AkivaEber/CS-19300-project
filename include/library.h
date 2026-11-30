@@ -24,5 +24,12 @@ int   library_search(const Library *lib, const char *query); /* prints matches, 
 Book *library_find_by_id(const Library *lib, int id);
 int   library_set_status(Library *lib, int id, ReadStatus status);
 int   library_set_rating(Library *lib, int id, int rating, const char *review);
+/* Milestone 9 */
+typedef struct {
+    int total, unread, reading, finished, rated;
+    double avg_rating;         /* over rated books only */
+    const Book *top_rated;     /* NULL if nothing rated */
+} LibraryStats;
 
+LibraryStats library_stats(const Library *lib);
 #endif
