@@ -146,3 +146,26 @@ int library_set_rating(Library *lib, int id, int rating, const char *review)
     copy_str(b->review, sizeof b->review, review ? review : "");
     return 1;
 }
+
+LibraryStats library_stats(const Library *lib)
+{
+    LibraryStats s = {0};
+    long sum = 0;
+
+    for (const Book *b = lib->head; b; b = b->next) {
+        s.total++;
+        switch (b->status) {
+        case STATUS_UNREAD:   s.unread++;   break;
+        case STATUS_READING:  s.reading++;  break;
+        case STATUS_FINISHED: s.finished++; break;
+        }
+        if (b->rating > 0) {
+            s.rated++;
+            sum += b->rating;
+            if (!s.top_rated || b->rating > s.top_rated->rating)
+                s.top_rated = b;
+        }
+    }
+    s.avg_rating = s.rated ? (double)sum / s.rated : 0.0;
+    return s;
+}
