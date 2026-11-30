@@ -17,8 +17,6 @@ It was also a way to practice structs, pointers, linked lists, and file I/O in C
 
 The program shows a menu and keeps asking for a choice until you quit. Your books are stored in memory as a linked list, where each book has a pointer to the next one. When you save, the list is written to a text file called `library.dat`. When the program starts, it loads that file back in.
 
-![system diagram](docs/architecture.svg)
-
 The code is split into three parts:
 
 - `main.c` shows the menu and reads what you type
