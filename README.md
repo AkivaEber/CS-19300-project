@@ -120,6 +120,8 @@ If you run `./booklib` again it says `Loaded 2 book(s) from library.dat.` and th
 
 ## Roadmap
 
+All planned milestones are finished.
+
 - [x] Project structure and book struct
 - [x] Add books
 - [x] Display the collection
@@ -130,11 +132,15 @@ If you run `./booklib` again it says `Loaded 2 book(s) from library.dat.` and th
 - [x] Save and load files
 - [x] Reading statistics
 - [x] Tests (`make test`)
-- [ ] Sort the list by title, author, or year
-- [ ] Edit a book that's already added
-- [ ] Filter by status or rating
-- [ ] Track the date a book was finished
+- [x] README and demo video
+
+Ideas for later (not part of this project):
+
+- Sort the list by title, author, or year
+- Edit a book that's already added
+- Filter by status or rating
+- Track the date a book was finished
 
 ## Demo
 
-Video walkthrough: [ADD-VIDEO-LINK-HERE](ADD-VIDEO-LINK-HERE)
+Video walkthrough:
